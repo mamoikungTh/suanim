@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "container",
+  "regions": ["sin1"],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Vercel-CDN-Cache-Control", "value": "max-age=86400" }]
+    }
+  ]
+}

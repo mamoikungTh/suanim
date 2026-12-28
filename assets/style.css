@@ -1,0 +1,187 @@
+/* ใช้ Bootstrap เป็นหลัก ไฟล์นี้กำหนดสีร้านและส่วนที่ Bootstrap ไม่มีให้ */
+:root {
+    --leaf: #1d6b45;
+    --leaf-dark: #123d2a;
+    --tag: #ffd23f;
+    --ink: #1c2b23;
+    --line: #d9e2da;
+    --display: Mitr, "Leelawadee UI", Tahoma, sans-serif;
+
+    --bs-body-font-family: "IBM Plex Sans Thai Looped", "Leelawadee UI", Tahoma, sans-serif;
+    --bs-body-color: var(--ink);
+    --bs-body-bg: #f3f6f1;
+    --bs-secondary-rgb: 84, 99, 90;
+    --bs-border-color: var(--line);
+    --bs-link-color-rgb: 29, 107, 69;
+    --bs-link-hover-color-rgb: 18, 61, 42;
+    scroll-behavior: auto;
+}
+
+h1, h2, .brand { font-family: var(--display); font-weight: 500; }
+/* ราคาใช้ฟอนต์เนื้อหา เพราะเลข 0 ของ Mitr มีขีดกลาง */
+.big-number, .price-tag, .amount-due strong, .summary .grand { font-weight: 600; }
+h1 small { font-family: var(--bs-body-font-family); font-size: 1rem; font-weight: 400; white-space: nowrap; }
+td, dd, .amount, .week { font-variant-numeric: tabular-nums; }
+a { text-underline-offset: 3px; }
+:focus-visible, .btn:focus-visible, .btn-check:focus-visible + label { outline: 3px solid var(--leaf); outline-offset: 2px; box-shadow: none; }
+
+/* ปรับสีของ Bootstrap ให้เป็นสีร้าน */
+.btn-primary {
+    --bs-btn-bg: var(--leaf);
+    --bs-btn-border-color: var(--leaf);
+    --bs-btn-hover-bg: var(--leaf-dark);
+    --bs-btn-hover-border-color: var(--leaf-dark);
+    --bs-btn-active-bg: var(--leaf-dark);
+    --bs-btn-active-border-color: var(--leaf-dark);
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--ink);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #b4c2b8;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: #e6ede6;
+    --bs-btn-hover-border-color: #b4c2b8;
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: #dbe5dc;
+    --bs-btn-active-border-color: #b4c2b8;
+}
+.nav-pills {
+    --bs-nav-link-color: var(--ink);
+    --bs-nav-link-hover-color: var(--leaf);
+    --bs-nav-link-padding-x: .9rem;
+    --bs-nav-link-padding-y: .4rem;
+    --bs-nav-pills-link-active-bg: var(--leaf);
+}
+.card { --bs-card-bg: #fff; --bs-card-border-color: var(--line); --bs-card-border-radius: 12px; --bs-card-spacer-x: 1.25rem; --bs-card-spacer-y: 1.25rem; }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--ink); }
+.table th { font-weight: 600; white-space: nowrap; }
+.table thead th { font-size: .9rem; color: rgb(var(--bs-secondary-rgb)); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tfoot th { border-top: 1px solid #9fb0a4; border-bottom: 0; }
+.form-control, .form-select, .form-check-input { background-color: #fff; border-color: #b4c2b8; }
+.form-control:focus, .form-select:focus, .form-check-input:focus { background-color: #fff; border-color: var(--leaf); box-shadow: 0 0 0 3px rgb(29 107 69 / .2); }
+.form-check-input:checked { background-color: var(--leaf); border-color: var(--leaf); }
+
+/* แถบเมนู */
+.topbar { background: var(--leaf-dark); }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar :focus-visible { outline-color: var(--tag); outline-offset: -3px; }
+.brand { display: flex; align-items: center; gap: .55rem; font-size: 1.35rem; padding: .6rem 0; }
+.menu { display: flex; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.menu a { padding: 1.05rem .9rem .85rem; border-bottom: 3px solid transparent; white-space: nowrap; color: #cfe0d4; }
+.menu a:hover { color: #fff; }
+.menu a.active { color: #fff; border-color: var(--tag); }
+.cart-link b { display: inline-block; min-width: 1.75rem; padding: 0 .45rem; margin-left: .25rem; border-radius: 99px; background: var(--tag); color: var(--ink); text-align: center; }
+
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+.empty { text-align: center; color: rgb(var(--bs-secondary-rgb)); padding: 3rem 1rem; }
+.narrow { max-width: 540px; margin: 0 auto; }
+.no-print { min-width: 0; }
+
+/* รายการแบบแถว */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.rows li:last-child { border-bottom: 0; }
+.amount { min-width: 5rem; text-align: right; }
+.qty { width: 76px; }
+
+/* สีพื้นหลังรูปตามประเภทสินค้า */
+.fruit { --tint: #fff0d2; }
+.food { --tint: #fde4da; }
+.drink { --tint: #ddeff7; }
+.other { --tint: #e9ece6; }
+.thumb { background: var(--tint); border-radius: 8px; padding: 4px; }
+
+/* หน้าขาย: การ์ดสินค้าและป้ายราคา */
+.product {
+    display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0 0 .75rem;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    color: var(--ink); text-align: left; scroll-margin-top: 40vh;
+}
+.product:hover { border-color: var(--leaf); }
+.product:active { background: #eef4ee; }
+.product:disabled { color: inherit; border-color: var(--line); }
+.product:disabled .product-art img { opacity: .4; }
+.product:target { animation: added .9s ease-out; }
+@keyframes added { from { box-shadow: 0 0 0 4px var(--tag); } to { box-shadow: 0 0 0 4px transparent; } }
+.product-art { position: relative; display: grid; place-items: center; height: 116px; margin-bottom: 1.35rem; background: var(--tint); }
+.product-name { padding: 0 .85rem; font-weight: 600; line-height: 1.4; }
+.product-note { padding: 0 .85rem; font-size: .9rem; color: rgb(var(--bs-secondary-rgb)); }
+.price-tag { position: absolute; right: .75rem; bottom: -.95rem; padding: .3rem .6rem; background: var(--tag); border-radius: 4px; font-size: 1.25rem; line-height: 1.3; }
+.price-tag small { font-size: .8rem; }
+.in-cart { position: absolute; left: .6rem; top: .6rem; min-width: 1.9rem; padding: 0 .5rem; border-radius: 99px; background: var(--leaf); color: #fff; font-weight: 600; line-height: 1.9rem; text-align: center; }
+
+.cart-panel { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); }
+.cart-lines { overflow-y: auto; }
+.stepper { display: flex; align-items: center; border: 1px solid #b4c2b8; border-radius: 99px; }
+.stepper button { width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--ink); font-size: 1.2rem; line-height: 1; }
+.stepper button:hover { background: #e6ede6; }
+.stepper button:disabled { opacity: .3; }
+.stepper span { min-width: 1.5rem; text-align: center; }
+.pay-bar { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: space-between; padding: 1rem 1.25rem; background: var(--leaf); color: #fff; font-size: 1.1rem; text-decoration: none; }
+
+.summary { display: grid; grid-template-columns: 1fr auto; row-gap: .35rem; margin: .75rem 0 1rem; }
+.summary dt { font-weight: 400; }
+.summary dd { margin: 0; text-align: right; }
+.summary .grand { padding-top: .5rem; border-top: 1px solid #9fb0a4; font-size: 1.35rem; }
+.amount-due { margin: 0; padding: .9rem 1rem; background: var(--tag); border-radius: 6px; }
+.amount-due strong { font-size: 2.25rem; line-height: 1.2; }
+
+/* ตัวเลขสำคัญและกราฟ */
+.big-number { margin: 0; font-size: 2.75rem; line-height: 1.2; }
+.big-number small { font-size: 1.1rem; font-weight: 400; }
+.stock-total { margin: .6rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); }
+.week { flex: 1; min-height: 240px; display: grid; grid-template-columns: repeat(7, 1fr); list-style: none; margin: 0; padding: 0; text-align: center; font-size: .9rem; }
+.week li { display: flex; flex-direction: column; }
+.week-plot { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-top: 2rem; border-bottom: 1px solid #9fb0a4; }
+.week-bar { width: 24px; margin-top: .25rem; flex-shrink: 0; background: var(--leaf); border-radius: 4px 4px 0 0; }
+.week li:hover .week-bar { background: var(--leaf-dark); }
+.week a { display: block; padding-top: .4rem; }
+.bar { height: 14px; min-width: 3px; background: var(--leaf); border-radius: 0 4px 4px 0; }
+.figures { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; }
+.figures dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; }
+.figures dt { font-weight: 400; color: rgb(var(--bs-secondary-rgb)); }
+.figures dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.table .d-flex { min-width: 160px; }
+.actions { text-align: right; white-space: nowrap; }
+.actions a { margin-left: 1rem; }
+.cancelled td:nth-child(n + 5) { text-decoration: line-through; color: rgb(var(--bs-secondary-rgb)); }
+
+/* เลือกรูปสินค้า */
+.pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .6rem; }
+.picture { display: grid; justify-items: center; gap: .25rem; height: 100%; padding: .6rem .25rem; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; text-align: center; cursor: pointer; }
+.picture:hover { border-color: var(--leaf); }
+.btn-check:checked + .picture { border-color: var(--leaf); box-shadow: inset 0 0 0 2px var(--leaf); }
+
+/* ใบเสร็จ */
+.receipt { max-width: 380px; margin: 0 auto; padding: 1.75rem; background: #fff; border: 1px solid var(--line); }
+.receipt-lines { list-style: none; margin: 0; padding: .5rem 0; border-top: 1px dashed #9fb0a4; border-bottom: 1px dashed #9fb0a4; }
+.receipt-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; font-variant-numeric: tabular-nums; }
+.stamp { padding: .4rem; border: 2px solid var(--bs-danger); color: var(--bs-danger); font-weight: 600; text-align: center; }
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .cart-lines li { flex-wrap: wrap; justify-content: space-between; }
+    .cart-lines li > .flex-grow-1 { flex-basis: 100%; }
+}
+@media (max-width: 767px) {
+    .menu { order: 3; flex-basis: 100%; justify-content: space-between; margin: 0 -.5rem; }
+    .menu a { padding: .55rem .3rem .5rem; font-size: .9rem; }
+    .nav-pills { --bs-nav-link-padding-x: .6rem; }
+    .cart-link { margin-left: auto; }
+    .table > :not(caption) > * > * { padding-left: .3rem; padding-right: .3rem; }
+    /* ตารางสินค้า: ย้ายปุ่มจัดการลงบรรทัดใหม่ จะได้ไม่ตกขอบจอ */
+    .stock-table tr { display: grid; grid-template-columns: 1fr auto 4.3rem; align-items: center; }
+    .stock-table td { border-bottom: 0; }
+    .stock-table .actions { grid-column: 1 / -1; padding-top: 0; border-bottom: 1px solid var(--line); }
+    .product-art { height: 104px; }
+    .week { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .product:target { animation: none; }
+}
+@media print {
+    .topbar, .alert, .no-print { display: none !important; }
+    body { background: #fff; }
+    .receipt { border: 0; }
+}
