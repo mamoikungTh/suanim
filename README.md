@@ -161,7 +161,6 @@ activity_logs: id (PK), message, created_at
   includes/           ค่าตั้งต้น ฟังก์ชัน หัวเว็บ และฟอร์มที่หลายหน้าใช้ร่วมกัน
   assets/             CSS โลโก้ และรูปสินค้า
   tests/test.php      ชุดทดสอบ
-  docs/               รูปเล่มรายงานโครงงาน (Word) ส่งแยก ไม่อยู่บน GitHub
   Dockerfile, vercel.json, .vercelignore   ใช้เฉพาะตอนส่งเว็บขึ้น Vercel
 ```
 
